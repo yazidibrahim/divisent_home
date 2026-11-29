@@ -65,3 +65,17 @@ if('IntersectionObserver' in window){
   const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.08});
   $('.sec h2,.sec .sub,.device,.bento article,.dir article,.four div,#gst .slab').forEach(el=>{el.classList.add('rv');io.observe(el)});
 }
+
+// home screen clock, greeting and app search, as in the product
+const clock=document.querySelector('.clock'),date=document.querySelector('.date'),greet=document.querySelector('.greet');
+const now=()=>{
+  const d=new Date(),h=d.getHours();
+  clock.textContent=`${h%12||12}:${String(d.getMinutes()).padStart(2,'0')}`;
+  date.textContent=d.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'});
+  greet.textContent=`Good ${h<12?'morning':h<17?'afternoon':'evening'}`;
+};
+now();setInterval(now,15000);
+document.querySelector('.find input').addEventListener('input',e=>{
+  const q=e.target.value.trim().toLowerCase();
+  $('.app').forEach(a=>a.hidden=!(a.dataset.name+' '+a.dataset.cap).toLowerCase().includes(q));
+});

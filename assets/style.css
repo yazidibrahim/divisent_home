@@ -53,16 +53,11 @@ h2{font-size:clamp(36px,6vw,72px);margin-bottom:22px}
 .d-body{min-height:440px;display:grid;border-radius:0 0 22px 22px;overflow:hidden;background:radial-gradient(420px 300px at 10% 0,#a9d8ff,transparent),radial-gradient(420px 300px at 85% 0,#d6c2ff,transparent),radial-gradient(380px 280px at 0 100%,#b5f0ee,transparent),radial-gradient(380px 280px at 100% 100%,#ffd3e0,transparent),#e9f0fb}
 .launch,.open{animation:pop .45s cubic-bezier(.2,.8,.2,1)}@keyframes pop{from{opacity:0;transform:scale(.92)}}
 .launch{display:flex;flex-direction:column;align-items:center;padding:30px 12px 20px}
-.greet{margin:0 0 24px;font-weight:700;font-size:20px}
 .grid{display:grid;grid-template-columns:repeat(6,1fr);gap:24px 8px;width:100%;max-width:680px;margin-bottom:auto}
 .app{display:flex;flex-direction:column;align-items:center;gap:7px;border:0;background:none;padding:0;cursor:pointer;font:600 12px Inter,sans-serif;color:var(--ink)}
 .ico{position:relative;display:grid;place-items:center;width:64px;height:64px;border-radius:16px;background:linear-gradient(var(--a),var(--b));transition:transform .25s cubic-bezier(.3,1.6,.5,1)}
 .ico svg{width:30px;height:30px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.app:hover .ico,.dock a:hover .ico{transform:scale(1.14)}
-.dock{display:flex;gap:18px;margin-top:26px;padding:12px 20px;background:rgba(255,255,255,.6);border-radius:26px}
-.dock a{display:flex;flex-direction:column;align-items:center;gap:5px;font-size:11px;font-weight:600;text-decoration:none}
-.dock .ico{width:44px;height:44px;border-radius:12px}.dock svg{width:21px;height:21px}
-.dock i{position:absolute;right:-5px;bottom:-5px;width:17px;height:17px;border-radius:50%;background:#fff;font-style:normal;font-size:13px;line-height:16px}
+.app:hover .ico{transform:scale(1.14)}
 .open{padding:14px;text-align:left}.open p{margin:0 4px 10px;font-size:14px;color:var(--mute)}.open p b{color:var(--ink)}.open img{width:100%;border-radius:14px}
 
 /* story */
@@ -124,7 +119,7 @@ details{border-bottom:1px solid var(--line)}summary{cursor:pointer;list-style:no
 @media(max-width:600px){
 .btn-sm{display:none}.hero{padding:44px 16px 56px}.reveal-device{margin-top:36px}.slab{border-radius:14px;padding:4px}.slab img{border-radius:10px}
 .rail article{height:480px;padding:24px 24px 0}.rail h3{font-size:23px}.rail .tall{width:220px;height:320px}.rail .wide{width:170%}
-.grid{gap:18px 2px}.ico{width:56px;height:56px}.app{font-size:11px}.dock{gap:12px;padding:10px 12px}
+.grid{gap:18px 2px}.ico{width:56px;height:56px}.app{font-size:11px}
 .trio{grid-template-columns:1fr}.dir{grid-template-columns:1fr 1fr;gap:24px 14px}.four{grid-template-columns:1fr}
 .phones{gap:10px}.phone{width:31%;border-width:4px;border-radius:20px}.phone img{border-radius:16px}.phone.mid{margin-top:-12px}
 table,tbody,tr,td{display:block;width:100%}thead{display:none}tr{padding:14px 0;border-bottom:1px solid var(--line)}td{border:0;padding:3px 0}td[data-h]::before{content:attr(data-h) ": ";color:var(--mute);font-weight:400;font-size:13px}
@@ -141,3 +136,12 @@ table,tbody,tr,td{display:block;width:100%}thead{display:none}tr{padding:14px 0;
 .flowlist b{display:grid;place-items:center;flex:0 0 28px;height:28px;border-radius:50%;background:#fff;color:var(--blue);font-size:13px}
 .flowlist .done{background:#e3f6ec;color:#12714b}.flowlist .done b{background:#12805c;color:#fff}
 @media(max-width:980px){.pic:not(.w2) img{aspect-ratio:16/10}}
+
+/* home screen as in the product: date, glass clock, greeting, search */
+.launch{padding:22px 12px 40px}.date{margin:0;font-size:14px;font-weight:500;color:#4b5266}
+.clock{margin:0;font:800 clamp(64px,10vw,92px)/1.05 Inter,sans-serif;letter-spacing:-.03em;font-variant-numeric:tabular-nums;background:linear-gradient(#8592b8,#4a5b8c 55%,#7f7bb0);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 8px 14px rgba(60,70,130,.22))}
+.greet{margin:2px 0 14px;font-weight:600;font-size:18px;color:#333f63}
+.find{display:flex;align-items:center;gap:10px;width:min(340px,100%);padding:11px 18px;margin-bottom:26px;border-radius:99px;background:rgba(255,255,255,.55);border:1px solid #fff;box-shadow:0 8px 20px -14px rgba(40,50,110,.5)}
+.find svg{width:17px;height:17px;fill:none;stroke:#555;stroke-width:2;stroke-linecap:round}
+.find input{border:0;background:none;outline:0;width:100%;font:15px Inter,sans-serif;color:var(--ink)}.find:focus-within{outline:2px solid var(--blue)}
+.grid{align-content:start;min-height:190px}
