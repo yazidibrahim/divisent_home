@@ -215,8 +215,8 @@ table,tbody,tr,td{display:block;width:100%}thead{display:none}tr{padding:14px 0;
 #custom{padding-bottom:40px}
 #custom+.sec{padding-top:40px}
 /* phones: open apps show the real mobile layout, scrollable, product header hidden */
-.open.ph{overflow:hidden}
-.open.ph img{flex:none;width:100%!important;min-width:0;height:auto!important;aspect-ratio:auto;transform:none;margin-top:-14.4%;object-fit:fill}
+.open.ph{overflow:hidden;overscroll-behavior:none;touch-action:pan-y pinch-zoom}
+.open.ph img{position:absolute;inset:0;flex:none;width:100%!important;min-width:0;height:100%!important;aspect-ratio:auto;transform:none;margin:0;object-fit:cover;object-position:center top}
 .d-body{position:relative}.open.ph{position:static}
 /* phone demo: tap the logo to open the real app menu, with a hint arrow */
 .device{position:relative}
