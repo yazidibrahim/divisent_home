@@ -182,3 +182,8 @@ table,tbody,tr,td{display:block;width:100%}thead{display:none}tr{padding:14px 0;
 .co{white-space:nowrap}
 @media(max-width:600px){.device{height:546px}.co{font-size:11px}}
 @media(max-width:600px){.launch{padding:12px 10px 16px}.clock{font-size:56px}.greet{font-size:16px;margin-bottom:10px}.find{padding:8px 14px;margin-bottom:16px}.grid{gap:12px 2px;min-height:0}.ico{width:52px;height:52px}}
+/* header stays put; the screen below shows without its own top bar */
+.open{overflow:hidden}
+.open img{height:auto!important;flex:none;margin-top:-3.9%;object-fit:fill}
+@media(max-width:600px){.open img{width:auto!important;max-width:none;height:106.7%!important;margin-top:0;transform:translateY(-6.22%)}}
+@media(max-width:600px){.open img{align-self:flex-start;aspect-ratio:1440/900;object-fit:cover}}
