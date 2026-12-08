@@ -10,20 +10,20 @@ document.getElementById('yr').textContent=new Date().getFullYear();
 $('[role=tab]').forEach(t=>t.addEventListener('click',()=>$('[role=tab]').forEach(x=>{const on=x===t;x.setAttribute('aria-selected',on);document.getElementById(x.getAttribute('aria-controls')).hidden=!on})));
 $('.subs button').forEach(b=>b.addEventListener('click',()=>{
   const p=b.closest('.p-shot');p.querySelectorAll('.subs button').forEach(x=>x.setAttribute('aria-pressed',x===b));
-  const i=p.querySelector('img');i.src=`assets/img/${b.dataset.img}.webp`;i.alt=b.textContent+' screen';
+  const i=p.querySelector('img');i.src=`assets/img/${b.dataset.img}.webp?v=2`;i.alt=b.textContent+' screen';
 }));
 
 // app launcher
 const launch=document.querySelector('.launch'),opened=document.querySelector('.open'),back=document.querySelector('.back');
 const dev=document.querySelector('.device'),mshot=document.querySelector('.menushot');let cur='home';
 const menuOff=()=>{mshot.hidden=true};
-document.querySelector('.pillogo').addEventListener('click',()=>{if(!dev.classList.contains('ph-open'))return;mshot.firstChild.src=`assets/img/mn/${cur}.webp`;mshot.scrollTop=0;mshot.hidden=false;dev.classList.add('seen')});
+document.querySelector('.pillogo').addEventListener('click',()=>{if(!dev.classList.contains('ph-open'))return;mshot.firstChild.src=`assets/img/mn/${cur}.webp?v=2`;mshot.scrollTop=0;mshot.hidden=false;dev.classList.add('seen')});
 mshot.addEventListener('click',menuOff);
 const show=on=>{menuOff();dev.classList.toggle('ph-open',on&&opened.classList.contains('ph'));opened.hidden=!on;launch.hidden=on;document.querySelector(".gridbtn").classList.toggle("lit",on)};document.querySelector(".gridbtn").addEventListener("click",()=>show(false));document.querySelector(".home-btn").addEventListener("click",()=>show(false));
 $('.app').forEach(a=>a.addEventListener('click',()=>{
   opened.querySelector('b').textContent=a.dataset.name+'.';
   opened.querySelector('span').textContent=a.dataset.cap.replace('&amp;','&');
-  const i=opened.querySelector('img');const ph=matchMedia("(max-width:600px)").matches;opened.classList.toggle("ph",ph);opened.scrollTop=0;cur=a.dataset.shot;i.src=`assets/img/${ph?"m/":""}${a.dataset.shot}.webp`;i.alt=a.dataset.name+' screen';
+  const i=opened.querySelector('img');const ph=matchMedia("(max-width:600px)").matches;opened.classList.toggle("ph",ph);opened.scrollTop=0;cur=a.dataset.shot;i.src=`assets/img/${ph?"m/":""}${a.dataset.shot}.webp?v=2`;i.alt=a.dataset.name+' screen';
   show(true);back.focus({preventScroll:true});
 }));
 back.addEventListener('click',()=>show(false));
