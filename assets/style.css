@@ -218,3 +218,15 @@ table,tbody,tr,td{display:block;width:100%}thead{display:none}tr{padding:14px 0;
 .open.ph{overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;scrollbar-width:none}
 .open.ph img{flex:none;width:100%!important;min-width:0;height:auto!important;aspect-ratio:auto;transform:none;margin-top:-14.4%;object-fit:fill;padding-bottom:70px;box-sizing:content-box}
 .d-body{position:relative}.open.ph{position:static}
+/* phone demo: tap the logo to open the real app menu, with a hint arrow */
+.device{position:relative}
+.menushot,.tap-hint{display:none}
+@media (max-width:600px){
+.ph-open .pillogo{cursor:pointer}
+.menushot:not([hidden]){display:block;position:absolute;inset:12px;width:calc(100% - 24px);height:calc(100% - 24px);object-fit:cover;object-position:left top;border-radius:22px;z-index:10;cursor:pointer;animation:pop .3s cubic-bezier(.2,.8,.2,1)}
+.ph-open:not(.seen) .tap-hint{display:flex;align-items:center;gap:6px;position:absolute;top:64px;left:20px;z-index:9;padding:6px 11px 6px 8px;border-radius:999px;background:#1d1d1f;color:#fff;font:600 12px Inter,sans-serif;pointer-events:none;animation:nudge 1.2s ease-in-out infinite}
+.tap-hint svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.tap-hint::before{content:"";position:absolute;top:-5px;left:18px;border:6px solid transparent;border-top:0;border-bottom-color:#1d1d1f}
+}
+@keyframes nudge{50%{transform:translateY(-5px)}}
+@media(prefers-reduced-motion:reduce){.tap-hint{animation:none!important}}

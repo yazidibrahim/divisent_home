@@ -15,11 +15,15 @@ $('.subs button').forEach(b=>b.addEventListener('click',()=>{
 
 // app launcher
 const launch=document.querySelector('.launch'),opened=document.querySelector('.open'),back=document.querySelector('.back');
-const show=on=>{opened.hidden=!on;launch.hidden=on;document.querySelector(".gridbtn").classList.toggle("lit",on)};document.querySelector(".gridbtn").addEventListener("click",()=>show(false));document.querySelector(".home-btn").addEventListener("click",()=>show(false));
+const dev=document.querySelector('.device'),mshot=document.querySelector('.menushot');let cur='home';
+const menuOff=()=>{mshot.hidden=true};
+document.querySelector('.pillogo').addEventListener('click',()=>{if(!dev.classList.contains('ph-open'))return;mshot.src=`assets/img/mn/${cur}.webp`;mshot.hidden=false;dev.classList.add('seen')});
+mshot.addEventListener('click',menuOff);
+const show=on=>{menuOff();dev.classList.toggle('ph-open',on&&opened.classList.contains('ph'));opened.hidden=!on;launch.hidden=on;document.querySelector(".gridbtn").classList.toggle("lit",on)};document.querySelector(".gridbtn").addEventListener("click",()=>show(false));document.querySelector(".home-btn").addEventListener("click",()=>show(false));
 $('.app').forEach(a=>a.addEventListener('click',()=>{
   opened.querySelector('b').textContent=a.dataset.name+'.';
   opened.querySelector('span').textContent=a.dataset.cap.replace('&amp;','&');
-  const i=opened.querySelector('img');const ph=matchMedia("(max-width:600px)").matches;opened.classList.toggle("ph",ph);opened.scrollTop=0;i.src=`assets/img/${ph?"m/":""}${a.dataset.shot}.webp`;i.alt=a.dataset.name+' screen';
+  const i=opened.querySelector('img');const ph=matchMedia("(max-width:600px)").matches;opened.classList.toggle("ph",ph);opened.scrollTop=0;cur=a.dataset.shot;i.src=`assets/img/${ph?"m/":""}${a.dataset.shot}.webp`;i.alt=a.dataset.name+' screen';
   show(true);back.focus({preventScroll:true});
 }));
 back.addEventListener('click',()=>show(false));
