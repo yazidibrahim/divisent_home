@@ -215,8 +215,8 @@ table,tbody,tr,td{display:block;width:100%}thead{display:none}tr{padding:14px 0;
 #custom{padding-bottom:40px}
 #custom+.sec{padding-top:40px}
 /* phones: open apps show the real mobile layout, scrollable, product header hidden */
-.open.ph{overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;scrollbar-width:none}
-.open.ph img{flex:none;width:100%!important;min-width:0;height:auto!important;aspect-ratio:auto;transform:none;margin-top:-14.4%;object-fit:fill;padding-bottom:70px;box-sizing:content-box}
+.open.ph{overflow:hidden}
+.open.ph img{flex:none;width:100%!important;min-width:0;height:auto!important;aspect-ratio:auto;transform:none;margin-top:-14.4%;object-fit:fill}
 .d-body{position:relative}.open.ph{position:static}
 /* phone demo: tap the logo to open the real app menu, with a hint arrow */
 .device{position:relative}
@@ -231,3 +231,5 @@ table,tbody,tr,td{display:block;width:100%}thead{display:none}tr{padding:14px 0;
 @keyframes nudge{50%{transform:translateY(-5px)}}
 @media(prefers-reduced-motion:reduce){.tap-hint{animation:none!important}}
 .menushot img{display:block;width:100%;height:auto}
+.open.ph::after{content:"";position:absolute;left:0;right:0;bottom:0;height:80px;background:linear-gradient(transparent,rgba(233,240,251,.95));pointer-events:none}
+.open.ph .home-btn{z-index:2}
