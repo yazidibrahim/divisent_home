@@ -145,3 +145,16 @@ table,tbody,tr,td{display:block;width:100%}thead{display:none}tr{padding:14px 0;
 .find svg{width:17px;height:17px;fill:none;stroke:#555;stroke-width:2;stroke-linecap:round}
 .find input{border:0;background:none;outline:0;width:100%;font:15px Inter,sans-serif;color:var(--ink)}.find:focus-within{outline:2px solid var(--blue)}
 .grid{align-content:start;min-height:190px}
+
+/* launcher keeps one size; screens open inside it */
+.d-body{height:560px;min-height:0}
+.launch,.open{grid-area:1/1;min-height:0}
+.open{display:flex;flex-direction:column;overflow:hidden}
+.open img{flex:1;min-height:0;object-fit:cover;object-position:left top}
+/* touch: no grey tap box, a gentle press instead */
+.app,.back,.find{-webkit-tap-highlight-color:transparent}
+.app:focus{outline:none}.app:focus-visible .ico{outline:3px solid var(--blue);outline-offset:3px}
+.app:active .ico{transform:scale(.9);filter:brightness(.92);transition-duration:.08s}
+@media(hover:none){.app:hover .ico{transform:none}.app:active .ico{transform:scale(.9)}}
+@media(max-width:600px){.d-body{height:470px}}
+.d-top{height:44px;padding-top:0;padding-bottom:0}.back{padding:4px 12px}
