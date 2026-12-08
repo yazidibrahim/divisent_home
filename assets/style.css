@@ -198,3 +198,5 @@ table,tbody,tr,td{display:block;width:100%}thead{display:none}tr{padding:14px 0;
 .std{max-width:44em;margin:36px auto 0;color:var(--mute);font-size:17px}.std b{color:var(--ink)}
 @media(max-width:980px){.saas3,.levels{grid-template-columns:1fr 1fr}}
 @media(max-width:600px){.saas3,.levels{grid-template-columns:1fr}}
+/* opened screen always fills the frame to its bottom edge */
+.open img{align-self:flex-start;width:auto!important;max-width:none;min-width:100%;height:106.7%!important;margin-top:0;transform:translateY(-6.22%);aspect-ratio:1440/900;object-fit:cover;object-position:left top}
