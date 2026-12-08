@@ -72,7 +72,7 @@ const now=()=>{
   const d=new Date(),h=d.getHours();
   clock.textContent=`${h%12||12}:${String(d.getMinutes()).padStart(2,'0')}`;
   date.textContent=d.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'});
-  greet.textContent=`Good ${h<12?'morning':h<17?'afternoon':'evening'}`;
+  greet.textContent=`Good ${h<12?'morning':h<17?'afternoon':'evening'}, demo`;
 };
 now();setInterval(now,15000);
 document.querySelector('.find input').addEventListener('input',e=>{

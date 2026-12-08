@@ -200,3 +200,11 @@ table,tbody,tr,td{display:block;width:100%}thead{display:none}tr{padding:14px 0;
 @media(max-width:600px){.saas3,.levels{grid-template-columns:1fr}}
 /* opened screen always fills the frame to its bottom edge */
 .open img{align-self:flex-start;width:auto!important;max-width:none;min-width:100%;height:106.7%!important;margin-top:0;transform:translateY(-6.22%);aspect-ratio:1440/900;object-fit:cover;object-position:left top}
+/* hover, as in the product: tile lifts and a tooltip shows what the app is for */
+.app{position:relative}
+.app .ico{transition:transform .2s,box-shadow .2s}
+@media (hover:hover){
+.app:hover .ico{transform:translateY(-3px) scale(1.04);box-shadow:0 12px 24px -8px var(--b)}
+.app::after{content:attr(data-cap);position:absolute;left:50%;top:44px;transform:translateX(-50%);background:#1d1d1f;color:#fff;font:400 12px Inter,sans-serif;padding:5px 9px;border-radius:3px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .15s .4s;z-index:5}
+.app:hover::after{opacity:1}
+}
