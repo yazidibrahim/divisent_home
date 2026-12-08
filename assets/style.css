@@ -211,3 +211,6 @@ table,tbody,tr,td{display:block;width:100%}thead{display:none}tr{padding:14px 0;
 /* home screen sits in a bordered glass panel, as in the product */
 .launch{margin:8px 10px 10px;border:1.5px solid rgba(255,255,255,.75);border-radius:20px;background:rgba(255,255,255,.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 6px 24px -12px rgba(60,70,120,.25)}
 @media (max-width:600px){.launch{margin:6px;border-radius:16px}}
+/* tighter gap between customisation and the phones section */
+#custom{padding-bottom:40px}
+#custom+.sec{padding-top:40px}
