@@ -15,7 +15,7 @@ $('.subs button').forEach(b=>b.addEventListener('click',()=>{
 
 // app launcher
 const launch=document.querySelector('.launch'),opened=document.querySelector('.open'),back=document.querySelector('.back');
-const show=on=>{opened.hidden=!on;back.hidden=!on;launch.hidden=on};
+const show=on=>{opened.hidden=!on;launch.hidden=on;document.querySelector(".device").classList.toggle("is-open",on)};document.querySelector(".home-btn").addEventListener("click",()=>show(false));
 $('.app').forEach(a=>a.addEventListener('click',()=>{
   opened.querySelector('b').textContent=a.dataset.name+'.';
   opened.querySelector('span').textContent=a.dataset.cap.replace('&amp;','&');
