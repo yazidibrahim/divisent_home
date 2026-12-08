@@ -19,7 +19,7 @@ const show=on=>{opened.hidden=!on;launch.hidden=on;document.querySelector(".grid
 $('.app').forEach(a=>a.addEventListener('click',()=>{
   opened.querySelector('b').textContent=a.dataset.name+'.';
   opened.querySelector('span').textContent=a.dataset.cap.replace('&amp;','&');
-  const i=opened.querySelector('img');i.src=`assets/img/${a.dataset.shot}.webp`;i.alt=a.dataset.name+' screen';
+  const i=opened.querySelector('img');const ph=matchMedia("(max-width:600px)").matches;opened.classList.toggle("ph",ph);opened.scrollTop=0;i.src=`assets/img/${ph?"m/":""}${a.dataset.shot}.webp`;i.alt=a.dataset.name+' screen';
   show(true);back.focus({preventScroll:true});
 }));
 back.addEventListener('click',()=>show(false));

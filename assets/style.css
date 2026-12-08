@@ -214,3 +214,7 @@ table,tbody,tr,td{display:block;width:100%}thead{display:none}tr{padding:14px 0;
 /* tighter gap between customisation and the phones section */
 #custom{padding-bottom:40px}
 #custom+.sec{padding-top:40px}
+/* phones: open apps show the real mobile layout, scrollable, product header hidden */
+.open.ph{overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.open.ph img{flex:none;width:100%!important;min-width:0;height:auto!important;aspect-ratio:auto;transform:none;margin-top:-14.4%;object-fit:fill;padding-bottom:70px;box-sizing:content-box}
+.d-body{position:relative}.open.ph{position:static}
