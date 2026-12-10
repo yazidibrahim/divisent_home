@@ -4,6 +4,9 @@ const burger=document.getElementById('burger'),links=document.getElementById('li
 const menu=o=>{links.classList.toggle('open',o);burger.setAttribute('aria-expanded',o)};
 burger.addEventListener('click',()=>menu(!links.classList.contains('open')));
 links.addEventListener('click',e=>{if(e.target.closest('a'))menu(false)});
+// close when tapping anywhere outside the menu, or pressing Escape
+document.addEventListener('pointerdown',e=>{if(links.classList.contains('open')&&!links.contains(e.target)&&!burger.contains(e.target))menu(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')menu(false)});
 document.getElementById('yr').textContent=new Date().getFullYear();
 
 // closer look tabs
