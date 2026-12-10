@@ -1,11 +1,14 @@
 const $=s=>[...document.querySelectorAll(s)];
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const burger=document.getElementById('burger'),links=document.getElementById('links');
-const menu=o=>{links.classList.toggle('open',o);burger.setAttribute('aria-expanded',o)};
+const veil=document.body.appendChild(Object.assign(document.createElement('div'),{className:'veil'}));
+const menu=o=>{links.classList.toggle('open',o);burger.setAttribute('aria-expanded',o);veil.classList.toggle('on',o);document.documentElement.classList.toggle('menu-open',o)};
+veil.addEventListener('click',()=>menu(false));
+matchMedia('(min-width:981px)').addEventListener('change',()=>menu(false));
 burger.addEventListener('click',()=>menu(!links.classList.contains('open')));
 links.addEventListener('click',e=>{if(e.target.closest('a'))menu(false)});
 // close when tapping anywhere outside the menu, or pressing Escape
-document.addEventListener('pointerdown',e=>{if(links.classList.contains('open')&&!links.contains(e.target)&&!burger.contains(e.target))menu(false)});
+document.addEventListener('pointerdown',e=>{if(links.classList.contains('open')&&!links.contains(e.target)&&!burger.contains(e.target)&&e.target!==veil)menu(false)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')menu(false)});
 document.getElementById('yr').textContent=new Date().getFullYear();
 
