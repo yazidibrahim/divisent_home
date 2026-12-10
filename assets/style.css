@@ -262,3 +262,5 @@ html.menu-open .nav{background:#fbfbfd}
 @keyframes drop{from{opacity:0;transform:translateY(-12px)}}
 @keyframes rise{from{opacity:0;transform:translateY(-8px)}}
 @media(prefers-reduced-motion:reduce){.links.open,.links.open a{animation:none!important}.veil{transition:none}}
+/* menu links go straight to their section instead of racing through the whole page */
+html{scroll-behavior:auto}

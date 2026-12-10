@@ -89,3 +89,10 @@ document.querySelector('.find input').addEventListener('input',e=>{
   const q=e.target.value.trim().toLowerCase();
   $('.app').forEach(a=>a.hidden=!(a.dataset.name+' '+a.dataset.cap).toLowerCase().includes(q));
 });
+
+// jump to the section, then fade it in
+document.addEventListener('click',e=>{
+  const a=e.target.closest('a[href^="#"]');if(!a||a.hash.length<2)return;
+  const t=document.querySelector(a.hash);
+  if(t&&a.hash!=='#top'&&!matchMedia('(prefers-reduced-motion:reduce)').matches)t.animate([{opacity:0},{opacity:1}],{duration:450,easing:'ease-out'});
+});
