@@ -235,3 +235,12 @@ table,tbody,tr,td{display:block;width:100%}thead{display:none}tr{padding:14px 0;
 .open.ph .home-btn{z-index:2}
 /* the phone menu shares the "open" class with the app demo: keep its own layout */
 .links.open{position:absolute;top:52px;left:0;right:0;display:flex;flex-direction:column;padding:6px 24px 16px;overflow:visible;text-align:left;animation:none}
+/* phone menu: same list style as the rest of the page (ink, hairline rows), burger becomes a close icon */
+.links.open{background:#fbfbfd;padding:0 24px 12px;border-bottom:0;box-shadow:0 0 0 100vmax rgba(0,0,0,0),0 24px 40px -20px rgba(0,0,0,.28);border-radius:0 0 22px 22px}
+.links.open a{display:flex;align-items:center;justify-content:space-between;padding:14px 0;font-size:17px;font-weight:600;letter-spacing:-.01em;color:var(--ink);border-bottom:1px solid var(--line)}
+.links.open a:last-child{border-bottom:0}
+.links.open a::after{content:"";width:7px;height:7px;border:solid var(--mute);border-width:1.5px 1.5px 0 0;transform:rotate(45deg);margin-right:3px}
+.links.open a.on,.links.open a[aria-current]{color:var(--blue)}
+.burger span{transition:transform .25s}
+.burger[aria-expanded=true] span:first-child{transform:translateY(3.25px) rotate(45deg)}
+.burger[aria-expanded=true] span:last-child{transform:translateY(-3.25px) rotate(-45deg)}
